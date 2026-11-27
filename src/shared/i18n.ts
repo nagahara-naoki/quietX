@@ -116,7 +116,7 @@ export const MESSAGES = {
     enableBookmarks: 'Enable post saving',
     enableBookmarksDescription:
       'Adds a star button to each post so you can save it locally to Quiet X.',
-    focusTimeline: 'zennmode',
+    focusTimeline: 'Zen mode',
     zennmodeDescription: 'Lv1: hide side menus. Lv2: also hide buttons, counts, and composer.',
     cicadaOff: 'Off',
     cicadaLv1: 'Lv1',

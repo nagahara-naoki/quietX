@@ -8,7 +8,7 @@
     "description": "Short extension name"
   },
   "appDescription": {
-    "message": "Quietly hide what you don't want on your X timeline — reposts, videos, keyword posts, and more. No tracking. Fully local.",
+    "message": "Hide videos and reposts on X, filter spoilers by keyword, and star posts to read later. Choose which Home feed to filter.",
     "description": "Chrome Web Store and extension management description"
   },
   "actionTitle": {

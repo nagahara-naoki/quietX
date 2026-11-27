@@ -1,0 +1,17 @@
+Hide the video and keep reading the post. Quiet X lets you choose what appears in your X (Twitter) timeline.
+
+Reading on the train? Hide videos and keep the text in view. Saving the season finale for tonight? Add “finale” as a keyword to hide posts that mention it. Both settings are a click away in the Quiet X toolbar popup.
+
+Filter just the For you feed
+On Home, apply your filters to For you, Following, or both. You can hide videos and reposts in For you and leave Following as it is. Pause Quiet X whenever you want to see the original feed. Your choices are there when you resume.
+
+Find that post again
+Turn on post saving to add a star to each post. Click it to keep a copy in this browser. Later, open Saved posts and search for a book title, a phrase you remember, or the person who posted it. You can also sort your collection or export it as JSON.
+
+A few more ways to read
+• Hide images, link preview thumbnails, and profile hover cards.
+• Filter posts by keyword or regular expression, or hide posts that contain links.
+• Open “Show more” automatically.
+• Use Zen mode to hide the side menu or engagement counts.
+
+Filters run in your browser. Quiet X has no analytics or tracking. Preferences use Chrome’s sync storage. Starred posts stay in this Chrome profile on this device. The extension is available in English and Japanese.

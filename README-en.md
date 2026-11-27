@@ -1,56 +1,39 @@
 # Quiet X
 
-[日本語](./README.md) | [English](./README-en.md)
+[日本語](./README.md) · [English](./README-en.md)
 
-<p align="center">
-  <img src="./public/icons/icon128.png" alt="Quiet X logo" width="128">
-</p>
+Hide videos when you come to X to read. Mute posts that mention the season finale until you’ve seen it. Quiet X gives you control over what shows up in your timeline.
 
-Quiet X is a Chrome extension that quietly tidies up your X (formerly Twitter) timeline. It hides hover cards, videos, images, reposts, keyword matches, posts containing URLs, and more — and lets you save posts you care about locally with a ★ button. **No analytics, no tracking, no external network calls — fully local.**
+**[Add Quiet X from the Chrome Web Store](https://chromewebstore.google.com/detail/quiet-x/fnmainhkhgdcblihmadhinloliojahne?hl=en)**
 
-- Repository: https://github.com/nagahara-naoki/quietX
-- Bug reports / feature requests: https://github.com/nagahara-naoki/quietX/issues
+![Quiet X set to hide videos and images in the For you feed](./store/en/01-reading.jpg)
 
-## Features
+## Make For you a text-first feed
 
-### Quiet your timeline
+Open X, click Quiet X in the toolbar, and choose **For you** under **Apply to**. Turn on the video and image filters. You can still see photos and videos in Following. To see the unfiltered timeline again, pause Quiet X in the popup.
 
-- Hide profile hover cards
-- Hide videos and previews from the timeline
-- Hide images and URL preview thumbnails from the timeline
-- Hide reposts
-- Hide posts matching keywords (plain text or `/regex/`)
-- Hide posts containing external URLs (affiliate / referral spam)
-- Hide every post from accounts that post above a character threshold (customizable)
-- Auto-expand "Show more" so long posts open in full
-- "Zen mode" (Lv1 / Lv2) suppresses extra UI in one switch
+## Leave the spoilers for later
 
-### Your own bookmarks
+Add a word to **Hidden keywords** to hide posts that mention it. For example, add “finale” while you catch up on a show. You can also use a regular expression.
 
-- Toggle the post-saving feature on or off (the ★ button appears only when enabled)
-- Save posts to your browser with one click via the ★ button on X
-- Search, sort, export, and clear saved posts anytime
-- Stored locally in your browser — fully separate from X's official bookmarks
+![A sample timeline before and after adding “finale” to Hidden keywords. Two posts remain visible.](./store/en/02-keywords.jpg)
 
-### Popup
+## Find that post again
 
-- Use the controls at the top to select a language, show descriptions, or pause the extension.
-- Choose which feed to filter, then use the switches below to adjust individual filters.
-- Open the popup with `Alt + Shift + X`
+Turn on **Enable post saving**, then click the star on any post you want to keep. Open **Saved posts** to find it by text, author, or @handle. You can also sort your collection or export it as JSON.
 
-## Permissions
+![A search for “bookshop” finds a sample post about a red clothbound book in Saved posts.](./store/en/03-saved-posts.jpg)
 
-- `storage`: stores settings, language preference, and saved posts
-- `https://x.com/*` and `https://twitter.com/*`: powers the timeline filters and the ★ button on X
+### More controls
 
-## Privacy
+- Hide reposts, posts with links, or the profile cards that appear on hover.
+- Hide posts from accounts when you encounter a post over your chosen character limit.
+- Expand “Show more” automatically. Use Zen mode to hide side menus or engagement counts.
+- Use the popup in English or Japanese. Open it with `Alt + Shift + X`.
 
-Quiet X performs no analytics, no tracking, and no external network calls.
+## Storage and permissions
 
-- Settings & language: Chrome sync storage (your Google account)
-- Saved posts: browser local storage (this device only)
-
-The source is open, so you can verify exactly what runs in your browser.
+Filters run in your browser. Preferences and keywords use Chrome’s sync storage. Starred posts stay in this Chrome profile on this device. Quiet X reads timelines on `x.com` and `twitter.com`. It has no analytics or tracking. [Privacy policy](./PRIVACY.md) · [Report an issue](https://github.com/nagahara-naoki/quietX/issues)
 
 ## Development
 
@@ -101,4 +84,4 @@ manifest.config.ts         … manifest definition (works with vite.config.ts)
 
 ## License
 
-See the LICENSE file in the repository.
+The bundled Tabler Icons are available under the [MIT license](./public/licenses/tabler-icons.txt).

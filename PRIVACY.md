@@ -1,69 +1,23 @@
 # プライバシーポリシー / Privacy Policy
 
-最終更新日 / Last Updated: 2026-05-14
-
----
+最終更新日 / Last updated: 2026-11-27
 
 ## 日本語
 
-### 本拡張機能について
+Quiet X は、X のタイムラインをブラウザ内で絞り込みます。Quiet X の開発者による閲覧履歴や利用状況の収集、広告目的の追跡はありません。
 
-本拡張機能は、X (Twitter) の表示をカスタマイズする機能を提供します。
+- **設定とキーワード**は Chrome の同期ストレージに保存します。Chrome の同期が有効な場合は、同じアカウントの Chrome 間で設定が同期されます。
+- **投稿の保存**を有効にして★を押すと、投稿の本文、表示名、ユーザー名、投稿の ID と URL、投稿日時、保存日時、添付画像の URL を、この端末の Chrome プロフィールに保存します。投稿は「保存した投稿」から個別または一括で削除できます。
+- **画像の表示**には保存した画像 URL を使います。「保存した投稿」を開くと、ブラウザが画像の配信元からサムネイルを読み込むことがあります。
 
-### 収集・保存するデータについて
-
-本拡張機能は、カスタマイズの設定（表示設定など）をお客様の**ブラウザ内にのみ保存**します。
-
-- 保存先：Chrome のローカルストレージ（お使いのブラウザ内）
-- 外部サーバーへの送信：**一切行いません**
-- 第三者への提供：**一切行いません**
-
-### 収集しないデータについて
-
-本拡張機能は以下の情報を収集・送信しません。
-
-- 氏名・メールアドレスなどの個人情報
-- X (Twitter) のアカウント情報・パスワード
-- 閲覧履歴・投稿内容
-- その他、個人を特定できる情報
-
-### アクセス先について
-
-本拡張機能は `https://x.com` および `https://twitter.com` にのみ動作します。その他のウェブサイトにはアクセスしません。
-
-### お問い合わせ
-
-プライバシーに関するご質問は、GitHub の Issue よりお問い合わせください。
-
----
+タイムラインの読み取りと表示の変更は `https://x.com` と `https://twitter.com` を対象とします。お問い合わせは [GitHub Issues](https://github.com/nagahara-naoki/quietX/issues) で受け付けています。
 
 ## English
 
-### About This Extension
+Quiet X filters your X timeline in your browser. The developer does not collect browsing history or usage analytics, or track you for advertising.
 
-This extension provides display customization features for X (Twitter).
+- **Preferences and keywords** are stored in Chrome’s sync storage. If you enable Chrome sync, Chrome can sync these settings across browsers signed in to the same account.
+- **Saved posts** are kept in this Chrome profile on this device. When you enable post saving and click a star, Quiet X stores the post text, display name, handle, post ID and URL, post and save times, and attached image URLs. You can delete individual posts or clear the collection from Saved posts.
+- **Image previews** use the stored image URLs. When you open Saved posts, your browser may load thumbnails from the original image host.
 
-### Data We Collect and Store
-
-This extension saves your customization settings (such as display preferences) **only within your browser**.
-
-- Storage location: Chrome local storage (on your device only)
-- External transmission: **None**
-- Third-party sharing: **None**
-
-### Data We Do NOT Collect
-
-This extension does not collect or transmit:
-
-- Personal information such as your name or email address
-- X (Twitter) account credentials or passwords
-- Browsing history or post content
-- Any other personally identifiable information
-
-### Host Permissions
-
-This extension only operates on `https://x.com` and `https://twitter.com`. It does not access any other websites.
-
-### Contact
-
-If you have any questions about this privacy policy, please open an issue on GitHub.
+Quiet X reads and modifies the timeline on `https://x.com` and `https://twitter.com`. For privacy questions, [open a GitHub issue](https://github.com/nagahara-naoki/quietX/issues).
