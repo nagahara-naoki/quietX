@@ -5,6 +5,7 @@
  *     `disableAll` 設定をトグルする
  */
 
+import { type BookmarkChange, readBookmarks } from './shared/bookmarks';
 import { loadSettings, saveSettings } from './shared/settings';
 
 const X_HOST_RE = /^https:\/\/(x\.com|twitter\.com)(\/|$)/;
@@ -67,11 +68,36 @@ chrome.commands.onCommand.addListener(async (command) => {
   if (command !== 'toggle-pause') return;
   try {
     const settings = await loadSettings();
-    settings.disableAll = !settings.disableAll;
-    await saveSettings(settings);
+    await saveSettings({ disableAll: !settings.disableAll });
     // saveSettings → chrome.storage.onChanged が popup と全 X タブの content
     // script に伝播し、それぞれが自前の再描画/再適用を行う。
   } catch {
     // ストレージアクセス失敗時は無視（次回コマンド受信時に再試行）
   }
+});
+
+// Serialize read–modify–write across extension pages and all X tabs.
+let pendingBookmarkWrite = Promise.resolve();
+
+async function applyBookmarkChange(change: BookmarkChange): Promise<void> {
+  const bookmarks = await readBookmarks();
+  if (change.type === 'bookmark.save') {
+    const { bookmark } = change;
+    if (!/^\d+$/.test(bookmark.id)) throw new Error('Invalid post ID');
+    if (Object.hasOwn(bookmarks, bookmark.id)) return;
+    bookmarks[bookmark.id] = bookmark;
+  } else {
+    for (const id of change.ids) delete bookmarks[id];
+  }
+  await chrome.storage.local.set({ bookmarks });
+}
+
+chrome.runtime.onMessage.addListener((change: BookmarkChange, _sender, respond) => {
+  if (change?.type !== 'bookmark.save' && change?.type !== 'bookmark.remove') return;
+  const write = pendingBookmarkWrite.then(() => applyBookmarkChange(change));
+  pendingBookmarkWrite = write.then(
+    () => respond({ ok: true }),
+    () => respond({ ok: false })
+  );
+  return true;
 });

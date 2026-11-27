@@ -1,3 +1,5 @@
+import { readBookmarks } from './shared/bookmarks';
+import { byId } from './shared/dom';
 import {
   applyToDocument,
   getMessages,
@@ -8,7 +10,7 @@ import {
   t as translate
 } from './shared/i18n';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings } from './shared/settings';
-import type { BookmarkMap, Settings } from './shared/types';
+import type { Settings } from './shared/types';
 import {
   KEYWORD_PATTERN_RE,
   MAX_LONG_POST_THRESHOLD,
@@ -69,12 +71,6 @@ const TOGGLES: ToggleDef[] = [
 /* ============================================================================
  * DOM 参照
  * ========================================================================= */
-
-function byId<T extends HTMLElement>(id: string): T {
-  const el = document.getElementById(id);
-  if (!el) throw new Error(`#${id} が見つかりません`);
-  return el as T;
-}
 
 const toggleEls = TOGGLES.reduce(
   (acc, { id, setting }) => {
@@ -143,22 +139,13 @@ function validateRegex(kw: string): string | null {
  * ストレージ I/O
  * ========================================================================= */
 
-async function loadInitialState(): Promise<void> {
-  state = await loadSettings();
-}
-
-function persistState(): void {
-  void saveSettings(state);
+function persistSetting(key: keyof Settings): void {
+  void saveSettings({ [key]: state[key] });
 }
 
 async function refreshBookmarkCount(): Promise<void> {
-  const n = await new Promise<number>((resolve) => {
-    chrome.storage.local.get('bookmarks', (result) => {
-      const map = (result.bookmarks ?? {}) as BookmarkMap;
-      resolve(Object.keys(map).length);
-    });
-  });
-  els.bookmarkCount.textContent = formatCount(n);
+  const count = Object.keys(await readBookmarks()).length;
+  els.bookmarkCount.textContent = formatCount(count);
 }
 
 /* ============================================================================
@@ -260,7 +247,7 @@ function addKeyword(): void {
     return;
   }
   state.keywords.push(value);
-  persistState();
+  persistSetting('keywords');
   render();
   els.keywordInput.value = '';
   els.keywordInput.focus();
@@ -268,7 +255,7 @@ function addKeyword(): void {
 
 function removeKeyword(idx: number): void {
   state.keywords.splice(idx, 1);
-  persistState();
+  persistSetting('keywords');
   render();
 }
 
@@ -279,7 +266,7 @@ function removeKeyword(idx: number): void {
 TOGGLES.forEach(({ setting, rerender }) => {
   toggleEls[setting].addEventListener('change', () => {
     state[setting] = toggleEls[setting].checked;
-    persistState();
+    persistSetting(setting);
     if (rerender) render();
   });
 });
@@ -288,7 +275,7 @@ els.cicadaRadios.forEach((r) => {
   r.addEventListener('change', () => {
     if (!r.checked) return;
     state.cicadaMode = normalizeCicadaLevel(r.value);
-    persistState();
+    persistSetting('cicadaMode');
   });
 });
 
@@ -296,14 +283,14 @@ els.scopeRadios.forEach((r) => {
   r.addEventListener('change', () => {
     if (!r.checked) return;
     state.filterScope = normalizeFilterScope(r.value);
-    persistState();
+    persistSetting('filterScope');
   });
 });
 
 els.languageSelect.addEventListener('change', () => {
   state.language = normalizeLanguage(els.languageSelect.value);
   showError('');
-  persistState();
+  persistSetting('language');
   render();
   void refreshBookmarkCount();
 });
@@ -329,7 +316,7 @@ function commitLongPostThreshold(): void {
   }
   state.longPostThreshold = next;
   els.longPostThreshold.value = String(next);
-  persistState();
+  persistSetting('longPostThreshold');
 }
 
 els.longPostThreshold.addEventListener('change', commitLongPostThreshold);
@@ -352,7 +339,7 @@ els.openBookmarks.addEventListener('click', () => {
  * ========================================================================= */
 
 void (async () => {
-  await loadInitialState();
+  state = await loadSettings();
   render();
   await refreshBookmarkCount();
 })();

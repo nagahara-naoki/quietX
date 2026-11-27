@@ -1,3 +1,5 @@
+import { changeBookmarks, readBookmarks } from './shared/bookmarks';
+import { byId } from './shared/dom';
 import {
   applyToDocument,
   DEFAULT_LANGUAGE,
@@ -8,17 +10,12 @@ import {
   normalizeLanguage,
   t as translate
 } from './shared/i18n';
+import { loadSettings, saveSettings } from './shared/settings';
 import type { Bookmark, BookmarkMap, Language } from './shared/types';
 
 /* ============================================================================
  * DOM 参照
  * ========================================================================= */
-
-function byId<T extends HTMLElement>(id: string): T {
-  const el = document.getElementById(id);
-  if (!el) throw new Error(`#${id} が見つかりません`);
-  return el as T;
-}
 
 const els = {
   list: byId<HTMLElement>('list'),
@@ -57,38 +54,6 @@ function applyLanguage(): void {
   messages = getMessages(language);
   applyToDocument(language);
   els.languageSelect.value = language;
-}
-
-/* ============================================================================
- * ストレージ I/O
- * ========================================================================= */
-
-function loadLanguage(): Promise<void> {
-  return new Promise((resolve) => {
-    chrome.storage.sync.get({ language: DEFAULT_LANGUAGE }, (result) => {
-      language = normalizeLanguage(result.language);
-      resolve();
-    });
-  });
-}
-
-function saveLanguage(): void {
-  chrome.storage.sync.set({ language });
-}
-
-function loadBookmarks(): Promise<void> {
-  return new Promise((resolve) => {
-    chrome.storage.local.get('bookmarks', (result) => {
-      bookmarks = (result.bookmarks ?? {}) as BookmarkMap;
-      resolve();
-    });
-  });
-}
-
-function saveBookmarks(): Promise<void> {
-  return new Promise((resolve) => {
-    chrome.storage.local.set({ bookmarks }, () => resolve());
-  });
 }
 
 /* ============================================================================
@@ -226,7 +191,7 @@ function createBookmarkItem(item: Bookmark): HTMLElement {
   del.type = 'button';
   del.className = 'bookmark-delete';
   del.textContent = tr('delete');
-  del.addEventListener('click', () => removeBookmark(item.id));
+  del.addEventListener('click', () => removeBookmarks([item.id]));
   actions.appendChild(del);
 
   wrapper.appendChild(actions);
@@ -271,11 +236,12 @@ function render(): void {
  * 削除・全削除・エクスポート
  * ========================================================================= */
 
-async function removeBookmark(id: string): Promise<void> {
-  if (!bookmarks[id]) return;
-  delete bookmarks[id];
-  await saveBookmarks();
-  render();
+async function removeBookmarks(ids: string[]): Promise<void> {
+  try {
+    await changeBookmarks({ type: 'bookmark.remove', ids });
+  } catch {
+    alert(tr('bookmarkWriteError'));
+  }
 }
 
 async function clearAll(): Promise<void> {
@@ -283,9 +249,7 @@ async function clearAll(): Promise<void> {
   if (total === 0) return;
   const ok = confirm(tr('deleteAllConfirm', { count: formatCount(total) }));
   if (!ok) return;
-  bookmarks = {};
-  await saveBookmarks();
-  render();
+  await removeBookmarks(Object.keys(bookmarks));
 }
 
 function exportJson(): void {
@@ -311,7 +275,7 @@ els.search.addEventListener('input', render);
 els.sort.addEventListener('change', render);
 els.languageSelect.addEventListener('change', () => {
   language = normalizeLanguage(els.languageSelect.value);
-  saveLanguage();
+  void saveSettings({ language });
   render();
 });
 els.exportBtn.addEventListener('click', exportJson);
@@ -331,4 +295,11 @@ chrome.storage.onChanged.addListener((changes, areaName) => {
  * 初期化
  * ========================================================================= */
 
-void Promise.all([loadLanguage(), loadBookmarks()]).then(render);
+void Promise.all([
+  loadSettings().then((settings) => {
+    language = normalizeLanguage(settings.language);
+  }),
+  readBookmarks().then((saved) => {
+    bookmarks = saved;
+  })
+]).then(render);

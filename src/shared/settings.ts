@@ -3,7 +3,7 @@ import type { Settings } from './types';
 import { normalizeCicadaLevel, normalizeFilterScope, normalizeLongPostThreshold } from './util';
 
 /**
- * 設定の既定値。`chrome.storage.sync` から読み出すときに第二引数として渡し、
+ * 設定の既定値。`chrome.storage.sync` から読み出すときに使い、
  * 未保存のキーは既定値で埋まるようにする。
  */
 export const DEFAULT_SETTINGS: Settings = {
@@ -37,21 +37,10 @@ export function normalizeSettings(raw: Partial<Settings> | null | undefined): Se
   return merged;
 }
 
-/**
- * Promise で `chrome.storage.sync.get(DEFAULT_SETTINGS)` をラップする。
- * `chrome` の型定義が `Partial<{ [k: string]: unknown }>` を要求するため、
- * 既定値を一度 unknown 経由で適合させる必要がある。
- */
-export function loadSettings(): Promise<Settings> {
-  return new Promise((resolve) => {
-    chrome.storage.sync.get(DEFAULT_SETTINGS as unknown as Record<string, unknown>, (result) => {
-      resolve(normalizeSettings(result as Partial<Settings>));
-    });
-  });
+export async function loadSettings(): Promise<Settings> {
+  return normalizeSettings(await chrome.storage.sync.get<Settings>(DEFAULT_SETTINGS));
 }
 
-export function saveSettings(settings: Settings): Promise<void> {
-  return new Promise((resolve) => {
-    chrome.storage.sync.set(settings as unknown as Record<string, unknown>, () => resolve());
-  });
+export function saveSettings(changes: Partial<Settings>): Promise<void> {
+  return chrome.storage.sync.set<Settings>(changes);
 }
