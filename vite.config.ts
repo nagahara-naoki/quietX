@@ -1,15 +1,15 @@
 import { crx } from '@crxjs/vite-plugin';
 import { defineConfig } from 'vite';
-import manifest from './manifest.config';
+import manifest from './manifest.config.ts';
 
 export default defineConfig({
-  plugins: [crx({ manifest })],
+  plugins: [crx({ manifest, contentScripts: { standaloneFiles: ['src/content/block.ts'] } })],
   build: {
     target: 'esnext',
     sourcemap: false,
     emptyOutDir: true,
     outDir: 'dist',
-    rollupOptions: {
+    rolldownOptions: {
       input: {
         bookmarks: 'src/bookmarks.html'
       },
