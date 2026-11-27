@@ -45,8 +45,7 @@ type ToggleSetting =
   | 'hideKeywords'
   | 'hideLongPostAccounts'
   | 'enableBookmarks'
-  | 'showDescriptions'
-  | 'disableAll';
+  | 'showDescriptions';
 
 interface ToggleDef {
   id: string;
@@ -55,7 +54,6 @@ interface ToggleDef {
 }
 
 const TOGGLES: ToggleDef[] = [
-  { id: 'toggle-disable-all', setting: 'disableAll', rerender: true },
   { id: 'toggle-hover', setting: 'hideHoverCard' },
   { id: 'toggle-video', setting: 'hideVideos' },
   { id: 'toggle-image', setting: 'hideImages' },
@@ -81,7 +79,10 @@ const toggleEls = TOGGLES.reduce(
 );
 
 const els = {
-  ...toggleEls,
+  pause: byId<HTMLButtonElement>('toggle-disable-all'),
+  pauseLabel: byId<HTMLElement>('pause-label'),
+  filterControls: byId<HTMLElement>('filter-controls'),
+  savingControl: byId<HTMLElement>('saving-control'),
   cicadaRadios: document.querySelectorAll<HTMLInputElement>('input[name="cicada-level"]'),
   scopeRadios: document.querySelectorAll<HTMLInputElement>('input[name="filter-scope"]'),
   languageSelect: byId<HTMLSelectElement>('language-select'),
@@ -146,6 +147,7 @@ function persistSetting(key: keyof Settings): void {
 async function refreshBookmarkCount(): Promise<void> {
   const count = Object.keys(await readBookmarks()).length;
   els.bookmarkCount.textContent = formatCount(count);
+  els.bookmarkCount.hidden = count === 0;
 }
 
 /* ============================================================================
@@ -174,16 +176,10 @@ function render(): void {
   document.body.classList.toggle('show-descriptions', state.showDescriptions);
   document.body.classList.toggle('is-paused', state.disableAll);
 
-  // 一時停止中はフィルタ系セクションをキーボード操作・フォーカスごと完全に無効化。
-  // `inert` 属性は CSS の pointer-events と違い、Tab フォーカスや Space/Enter
-  // による操作も含めて配下の要素を完全に切り離す（モダンブラウザ標準）。
-  document
-    .querySelectorAll<HTMLElement>('.scope-section, .toggles, .keyword-section')
-    .forEach((section) => {
-      section.toggleAttribute('inert', state.disableAll);
-    });
-
-  els.keywordSection.classList.toggle('disabled', !state.hideKeywords);
+  els.pauseLabel.textContent = tr(state.disableAll ? 'resume' : 'pause');
+  els.filterControls.inert = state.disableAll;
+  els.savingControl.inert = state.disableAll;
+  els.keywordSection.inert = !state.hideKeywords;
   els.keywordCount.textContent = formatCount(state.keywords.length);
 
   els.longPostThreshold.value = String(state.longPostThreshold);
@@ -271,6 +267,12 @@ TOGGLES.forEach(({ setting, rerender }) => {
   });
 });
 
+els.pause.addEventListener('click', () => {
+  state.disableAll = !state.disableAll;
+  persistSetting('disableAll');
+  render();
+});
+
 els.cicadaRadios.forEach((r) => {
   r.addEventListener('change', () => {
     if (!r.checked) return;
@@ -337,6 +339,14 @@ els.openBookmarks.addEventListener('click', () => {
 /* ============================================================================
  * 初期化
  * ========================================================================= */
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && changes.bookmarks) void refreshBookmarkCount();
+  if (area === 'sync' && changes.disableAll && changes.disableAll.newValue !== state.disableAll) {
+    state.disableAll = changes.disableAll.newValue === true;
+    render();
+  }
+});
 
 void (async () => {
   state = await loadSettings();

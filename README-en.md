@@ -32,9 +32,11 @@ Quiet X is a Chrome extension that quietly tidies up your X (formerly Twitter) t
 - Search, sort, export, and clear saved posts anytime
 - Stored locally in your browser — fully separate from X's official bookmarks
 
-### UI
+### Popup
 
-- Switch between 日本語 / English (saved in Chrome sync storage)
+- Pause or resume filters in the header. Choose whether they apply to For you, Following, or both feeds.
+- Expand Media, Post filters, or Keywords to change individual filters.
+- Open Language and settings to switch languages, show setting descriptions, or enable the save button on posts.
 - Open the popup with `Alt + Shift + X`
 
 ## Permissions
@@ -89,8 +91,9 @@ src/
 ├── popup.html / .ts / .css
 ├── bookmarks.html / .ts / .css
 ├── content/
-│   └── block.ts / .css    … injected into X timeline
-└── shared/                … i18n / settings / shared utilities
+│   ├── block.ts / .css    … timeline filters
+│   └── bookmarks.ts       … post extraction and save buttons
+└── shared/                … translations, settings, bookmark operations, and utilities
 public/
 ├── _locales/              … Chrome Web Store localization
 └── icons/                 … extension icons

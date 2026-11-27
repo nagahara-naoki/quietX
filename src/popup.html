@@ -1,184 +1,273 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <title data-i18n="appName">Quiet X</title>
-  <link rel="stylesheet" href="./popup.css">
-</head>
-<body>
-  <header class="popup-header">
-    <h1 data-i18n="appName">Quiet X</h1>
-    <select id="language-select" aria-label="言語" data-i18n-aria-label="languageLabel">
-      <option value="ja" data-i18n="languageJapanese">日本語</option>
-      <option value="en" data-i18n="languageEnglish">English</option>
-    </select>
-  </header>
-
-  <section class="description-toggle-section">
-    <label class="toggle-row description-toggle-row">
-      <span class="toggle-label" data-i18n="showDescriptions">説明を表示</span>
-      <input type="checkbox" id="toggle-descriptions" class="switch">
-    </label>
-  </section>
-
-  <section class="disable-all-section">
-    <label class="toggle-row toggle-row-disable-all">
-      <span class="toggle-copy">
-        <span class="toggle-label" data-i18n="disableAll">Quiet X を一時停止</span>
-        <span class="toggle-description" data-i18n="disableAllDescription">オンにしている間、Quiet X の機能を全て一時停止します。設定はそのまま保持されます。</span>
-      </span>
-      <input type="checkbox" id="toggle-disable-all" class="switch">
-    </label>
-  </section>
-
-  <section class="scope-section">
-    <div class="toggle-row toggle-row-scope">
-      <span class="toggle-copy">
-        <span class="toggle-label" data-i18n="filterScope">適用範囲</span>
-        <span class="toggle-description" data-i18n="filterScopeDescription">フィルタを「おすすめ」「フォロー中」のどちらのタブに効かせるかを選びます。</span>
-      </span>
-      <div class="segmented scope-segmented" role="radiogroup" aria-label="適用範囲" data-i18n-aria-label="filterScope">
-        <input type="radio" name="filter-scope" id="scope-both" value="both" checked>
-        <label class="segmented-btn" for="scope-both" data-i18n="scopeBoth">両方</label>
-        <input type="radio" name="filter-scope" id="scope-foryou" value="foryou">
-        <label class="segmented-btn" for="scope-foryou" data-i18n="scopeForYou">おすすめ</label>
-        <input type="radio" name="filter-scope" id="scope-following" value="following">
-        <label class="segmented-btn" for="scope-following" data-i18n="scopeFollowing">フォロー中</label>
-      </div>
-    </div>
-  </section>
-
-  <section class="toggles">
-    <label class="toggle-row">
-      <span class="toggle-copy">
-        <span class="toggle-label" data-i18n="hideHoverCards">ホバーカードを非表示</span>
-        <span class="toggle-description" data-i18n="hideHoverCardsDescription">プロフィールなどのホバーカードを開かないようにします。</span>
-      </span>
-      <input type="checkbox" id="toggle-hover" class="switch">
-    </label>
-
-    <label class="toggle-row">
-      <span class="toggle-copy">
-        <span class="toggle-label" data-i18n="removeVideos">動画をタイムラインから非表示</span>
-        <span class="toggle-description" data-i18n="removeVideosDescription">タイムライン上の動画枠を非表示にします。</span>
-      </span>
-      <input type="checkbox" id="toggle-video" class="switch">
-    </label>
-
-    <label class="toggle-row">
-      <span class="toggle-copy">
-        <span class="toggle-label" data-i18n="removeImages">画像をタイムラインから非表示</span>
-        <span class="toggle-description" data-i18n="removeImagesDescription">投稿に添付された画像と、URLプレビューのサムネイルを非表示にします。</span>
-      </span>
-      <input type="checkbox" id="toggle-image" class="switch">
-    </label>
-
-    <label class="toggle-row">
-      <span class="toggle-copy">
-        <span class="toggle-label" data-i18n="hideReposts">リポストを非表示</span>
-        <span class="toggle-description" data-i18n="hideRepostsDescription">リポストされた投稿をタイムラインから隠します。</span>
-      </span>
-      <input type="checkbox" id="toggle-repost" class="switch">
-    </label>
-
-    <label class="toggle-row">
-      <span class="toggle-copy">
-        <span class="toggle-label" data-i18n="hideUrlPosts">URLを含む投稿を非表示</span>
-        <span class="toggle-description" data-i18n="hideUrlPostsDescription">外部リンクやURLプレビューカードを含む投稿（アフィリエイトや誘導投稿など）を隠します。</span>
-      </span>
-      <input type="checkbox" id="toggle-url" class="switch">
-    </label>
-
-    <label class="toggle-row">
-      <span class="toggle-copy">
-        <span class="toggle-label" data-i18n="hideKeywordMatches">キーワードを含む投稿を非表示</span>
-        <span class="toggle-description" data-i18n="hideKeywordMatchesDescription">登録したキーワードや正規表現に一致する投稿を隠します。</span>
-      </span>
-      <input type="checkbox" id="toggle-keyword" class="switch">
-    </label>
-
-    <label class="toggle-row">
-      <span class="toggle-copy">
-        <span class="toggle-label" data-i18n="expandShowMore">「もっと見る」を自動展開</span>
-        <span class="toggle-description" data-i18n="expandShowMoreDescription">長い投稿の「もっと見る」を初めから開いた状態にします。</span>
-      </span>
-      <input type="checkbox" id="toggle-expand-more" class="switch">
-    </label>
-
-    <label class="toggle-row">
-      <span class="toggle-copy">
-        <span class="toggle-label" data-i18n="enableBookmarks">投稿の保存を有効化</span>
-        <span class="toggle-description" data-i18n="enableBookmarksDescription">各投稿の右下に★ボタンを表示し、Quiet Xにローカル保存できるようにします。</span>
-      </span>
-      <input type="checkbox" id="toggle-bookmarks" class="switch">
-    </label>
-
-    <div class="toggle-row toggle-row-longpost">
-      <span class="toggle-copy">
-        <span class="toggle-label" data-i18n="hideLongPostAccounts">文字数で投稿を非表示</span>
-        <span class="toggle-description" data-i18n="hideLongPostAccountsDescription">指定文字数を超える投稿を見つけたら、そのアカウントの投稿をすべてタイムラインから隠します。</span>
-        <span class="longpost-threshold-row">
-          <input type="number" id="longpost-threshold" class="longpost-threshold-input" min="1" max="100000" step="1" inputmode="numeric" aria-labelledby="longpost-threshold-suffix">
-          <span class="longpost-threshold-suffix" id="longpost-threshold-suffix" data-i18n="longPostThresholdSuffix">文字以上</span>
-        </span>
-      </span>
-      <input type="checkbox" id="toggle-longpost" class="switch">
-    </div>
-
-    <div class="toggle-row toggle-row-cicada">
-      <span class="toggle-copy">
-        <span class="toggle-label" data-i18n="focusTimeline">蝉モード</span>
-        <span class="toggle-description" data-i18n="zennmodeDescription">Lv1: サイドメニューを非表示。Lv2: ボタンや数字も含めて全て非表示。</span>
-      </span>
-      <div class="segmented" role="radiogroup" aria-label="蝉モード">
-        <input type="radio" name="cicada-level" id="cicada-0" value="0">
-        <label class="segmented-btn" for="cicada-0" data-i18n="cicadaOff">オフ</label>
-        <input type="radio" name="cicada-level" id="cicada-1" value="1">
-        <label class="segmented-btn" for="cicada-1" data-i18n="cicadaLv1">Lv1</label>
-        <input type="radio" name="cicada-level" id="cicada-2" value="2">
-        <label class="segmented-btn" for="cicada-2" data-i18n="cicadaLv2">Lv2</label>
-      </div>
-    </div>
-  </section>
-
-  <section class="keyword-section" id="keyword-section">
-    <div class="keyword-header">
-      <span data-i18n="hiddenKeywords">非表示キーワード</span>
-      <span class="keyword-count" id="keyword-count">0件</span>
-    </div>
-
-    <p class="toggle-description keyword-section-description" data-i18n="hiddenKeywordsDescription">キーワードにヒットしたポストは表示されなくなります。</p>
-
-    <div class="keyword-input-row">
-      <input
-        type="text"
-        id="keyword-input"
-        placeholder="キーワードまたは /正規表現/"
-        data-i18n-placeholder="keywordPlaceholder"
-        autocomplete="off"
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title data-i18n="appName">Quiet X</title>
+    <link rel="stylesheet" href="./popup.css">
+  </head>
+  <body>
+    <header class="popup-header">
+      <img class="brand-icon" src="/icons/icon128.png" width="46" height="46" alt="">
+      <h1 data-i18n="appName">Quiet X</h1>
+      <button
+        type="button"
+        id="toggle-disable-all"
+        aria-describedby="pause-help"
+        class="pause-action"
       >
-      <button id="keyword-add" type="button" data-i18n="add">追加</button>
-    </div>
+        <img class="pause-icon" src="/icons/tabler/player-pause.svg" alt=""><img
+          class="resume-icon"
+          src="/icons/tabler/player-play.svg"
+          alt=""
+        >
+        <span id="pause-label">一時停止</span>
+      </button>
+    </header>
+    <main>
+      <p id="pause-help" class="toggle-description" data-i18n="disableAllDescription"></p>
+      <div id="filter-controls">
+        <section class="scope-section" aria-labelledby="scope-title">
+          <h2 id="scope-title" data-i18n="filterScope">適用範囲</h2>
+          <p class="toggle-description" data-i18n="filterScopeDescription"></p>
+          <div class="segmented scope-segmented" role="radiogroup" aria-labelledby="scope-title">
+            <input type="radio" name="filter-scope" id="scope-both" value="both" checked>
+            <label class="segmented-btn" for="scope-both" data-i18n="scopeBoth">両方</label>
+            <input type="radio" name="filter-scope" id="scope-foryou" value="foryou">
+            <label class="segmented-btn" for="scope-foryou" data-i18n="scopeForYou">おすすめ</label>
+            <input type="radio" name="filter-scope" id="scope-following" value="following">
+            <label class="segmented-btn" for="scope-following" data-i18n="scopeFollowing"
+              >フォロー中</label
+            >
+          </div>
+        </section>
+        <details class="group" id="media" open>
+          <summary>
+            <img class="icon" src="/icons/tabler/photo.svg" alt=""><span data-i18n="mediaSection"
+              >メディア</span
+            ><img class="chevron" src="/icons/tabler/chevron-down.svg" alt="">
+          </summary>
+          <div class="group-content">
+            <label class="toggle-row">
+              <img class="icon" src="/icons/tabler/brand-youtube.svg" alt="">
+              <span class="toggle-copy">
+                <span class="toggle-label" data-i18n="removeVideos"
+                  >動画をタイムラインから非表示</span
+                >
+                <span class="toggle-description" data-i18n="removeVideosDescription"
+                  >タイムライン上の動画枠を非表示にします。</span
+                >
+              </span>
+              <input type="checkbox" id="toggle-video" class="switch">
+            </label><label class="toggle-row">
+              <img class="icon" src="/icons/tabler/photo.svg" alt="">
+              <span class="toggle-copy">
+                <span class="toggle-label" data-i18n="removeImages"
+                  >画像をタイムラインから非表示</span
+                >
+                <span class="toggle-description" data-i18n="removeImagesDescription"
+                  >投稿に添付された画像と、URLプレビューのサムネイルを非表示にします。</span
+                >
+              </span>
+              <input type="checkbox" id="toggle-image" class="switch">
+            </label>
+          </div>
+        </details>
+        <details class="group" id="post-filters">
+          <summary>
+            <img class="icon" src="/icons/tabler/stack-2.svg" alt=""><span data-i18n="filterSection"
+              >投稿フィルター</span
+            ><img class="chevron" src="/icons/tabler/chevron-down.svg" alt="">
+          </summary>
+          <div class="group-content">
+            <label class="toggle-row">
+              <span class="toggle-copy">
+                <span class="toggle-label" data-i18n="hideReposts">リポストを非表示</span>
+                <span class="toggle-description" data-i18n="hideRepostsDescription"
+                  >リポストされた投稿をタイムラインから隠します。</span
+                >
+              </span>
+              <input type="checkbox" id="toggle-repost" class="switch">
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-copy">
+                <span class="toggle-label" data-i18n="hideUrlPosts">URLを含む投稿を非表示</span>
+                <span class="toggle-description" data-i18n="hideUrlPostsDescription"
+                  >外部リンクやURLプレビューカードを含む投稿（アフィリエイトや誘導投稿など）を隠します。</span
+                >
+              </span>
+              <input type="checkbox" id="toggle-url" class="switch">
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-copy">
+                <span class="toggle-label" data-i18n="hideHoverCards">ホバーカードを非表示</span>
+                <span class="toggle-description" data-i18n="hideHoverCardsDescription"
+                  >プロフィールなどのホバーカードを開かないようにします。</span
+                >
+              </span>
+              <input type="checkbox" id="toggle-hover" class="switch">
+            </label>
+            <label class="toggle-row">
+              <span class="toggle-copy">
+                <span class="toggle-label" data-i18n="expandShowMore"
+                  >「もっと見る」を自動展開</span
+                >
+                <span class="toggle-description" data-i18n="expandShowMoreDescription"
+                  >長い投稿の「もっと見る」を初めから開いた状態にします。</span
+                >
+              </span>
+              <input type="checkbox" id="toggle-expand-more" class="switch">
+            </label>
+            <div class="toggle-row toggle-row-longpost">
+              <span class="toggle-copy">
+                <label for="toggle-longpost" class="toggle-label" data-i18n="hideLongPostAccounts"
+                  >文字数で投稿を非表示</label
+                >
+                <span class="toggle-description" data-i18n="hideLongPostAccountsDescription"
+                  >指定文字数を超える投稿を見つけたら、そのアカウントの投稿をすべてタイムラインから隠します。</span
+                >
+                <span class="longpost-threshold-row">
+                  <input
+                    type="number"
+                    id="longpost-threshold"
+                    class="longpost-threshold-input"
+                    min="1"
+                    max="100000"
+                    step="1"
+                    inputmode="numeric"
+                    aria-labelledby="longpost-threshold-suffix"
+                  >
+                  <span
+                    class="longpost-threshold-suffix"
+                    id="longpost-threshold-suffix"
+                    data-i18n="longPostThresholdSuffix"
+                    >文字以上</span
+                  >
+                </span>
+              </span>
+              <input type="checkbox" id="toggle-longpost" class="switch">
+            </div>
+            <div class="toggle-row toggle-row-cicada">
+              <span class="toggle-copy">
+                <span class="toggle-label" data-i18n="focusTimeline">蝉モード</span>
+                <span class="toggle-description" data-i18n="zennmodeDescription"
+                  >Lv1: サイドメニューを非表示。Lv2: ボタンや数字も含めて全て非表示。</span
+                >
+              </span>
+              <div
+                class="segmented"
+                role="radiogroup"
+                data-i18n-aria-label="focusTimeline"
+                aria-label="蝉モード"
+              >
+                <input type="radio" name="cicada-level" id="cicada-0" value="0">
+                <label class="segmented-btn" for="cicada-0" data-i18n="cicadaOff">オフ</label>
+                <input type="radio" name="cicada-level" id="cicada-1" value="1">
+                <label class="segmented-btn" for="cicada-1" data-i18n="cicadaLv1">Lv1</label>
+                <input type="radio" name="cicada-level" id="cicada-2" value="2">
+                <label class="segmented-btn" for="cicada-2" data-i18n="cicadaLv2">Lv2</label>
+              </div>
+            </div>
+          </div>
+        </details>
+        <details class="group" id="keyword-filters">
+          <summary>
+            <img class="icon" src="/icons/tabler/tag.svg" alt=""><span data-i18n="keywordSection"
+              >キーワード</span
+            ><img class="chevron" src="/icons/tabler/chevron-down.svg" alt="">
+          </summary>
+          <div class="group-content">
+            <label class="toggle-row">
+              <span class="toggle-copy">
+                <span class="toggle-label" data-i18n="hideKeywordMatches"
+                  >キーワードを含む投稿を非表示</span
+                >
+                <span class="toggle-description" data-i18n="hideKeywordMatchesDescription"
+                  >登録したキーワードや正規表現に一致する投稿を隠します。</span
+                >
+              </span>
+              <input type="checkbox" id="toggle-keyword" class="switch">
+            </label>
+            <section class="keyword-section" id="keyword-section">
+              <div class="keyword-header">
+                <span id="keyword-heading" data-i18n="hiddenKeywords">非表示キーワード</span>
+                <span class="keyword-count" id="keyword-count">0件</span>
+              </div>
 
-    <p class="keyword-error" id="keyword-error"></p>
+              <p
+                class="toggle-description keyword-section-description"
+                data-i18n="hiddenKeywordsDescription"
+              >
+                キーワードにヒットしたポストは表示されなくなります。
+              </p>
 
-    <ul class="keyword-list" id="keyword-list"></ul>
-  </section>
+              <div class="keyword-input-row">
+                <input
+                  type="text"
+                  id="keyword-input"
+                  aria-labelledby="keyword-heading"
+                  placeholder="キーワードまたは /正規表現/"
+                  data-i18n-placeholder="keywordPlaceholder"
+                  autocomplete="off"
+                >
+                <button id="keyword-add" type="button" data-i18n="add">追加</button>
+              </div>
 
-  <section class="bookmark-section">
-    <button id="open-bookmarks" type="button" class="bookmark-link" aria-label="保存した投稿を開く" data-i18n-aria-label="openSavedPosts">
-      <span class="bookmark-link-text" data-i18n="savedPosts">保存した投稿</span>
-      <span class="bookmark-link-meta">
-        <span id="bookmark-count">0件</span>
-        <span class="bookmark-chevron" aria-hidden="true">&gt;</span>
-      </span>
-    </button>
-  </section>
+              <p class="keyword-error" id="keyword-error" aria-live="polite"></p>
 
-  <p class="note">
-    <span><span data-i18n="shortcutLabel">ショートカット:</span> <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd></span>
-  </p>
-
-  <script type="module" src="./popup.ts"></script>
-</body>
+              <ul class="keyword-list" id="keyword-list"></ul>
+            </section>
+          </div>
+        </details>
+      </div>
+      <button id="open-bookmarks" type="button" class="bookmark-link">
+        <img class="icon" src="/icons/tabler/bookmark.svg" alt=""><span data-i18n="savedPosts"
+          >保存した投稿</span
+        >
+        <span id="bookmark-count" hidden></span><img
+          class="chevron"
+          src="/icons/tabler/chevron-right.svg"
+          alt=""
+        >
+      </button>
+      <details class="group preferences" id="preferences">
+        <summary>
+          <img class="icon" src="/icons/tabler/settings.svg" alt=""><span data-i18n="preferencesSection"
+            >言語・その他の設定</span
+          ><img class="chevron" src="/icons/tabler/chevron-down.svg" alt="">
+        </summary>
+        <div class="group-content">
+          <div class="toggle-row">
+            <label for="language-select" data-i18n="languageLabel">言語</label
+            ><select id="language-select" aria-label="言語" data-i18n-aria-label="languageLabel">
+              <option value="ja" data-i18n="languageJapanese">日本語</option>
+              <option value="en" data-i18n="languageEnglish">English</option>
+            </select>
+          </div>
+          <label class="toggle-row description-toggle-row">
+            <span class="toggle-label" data-i18n="showDescriptions">説明を表示</span>
+            <input type="checkbox" id="toggle-descriptions" class="switch">
+          </label>
+          <div id="saving-control">
+            <label class="toggle-row">
+              <span class="toggle-copy">
+                <span class="toggle-label" data-i18n="enableBookmarks">投稿の保存を有効化</span>
+                <span class="toggle-description" data-i18n="enableBookmarksDescription"
+                  >各投稿の右下に★ボタンを表示し、Quiet Xにローカル保存できるようにします。</span
+                >
+              </span>
+              <input type="checkbox" id="toggle-bookmarks" class="switch">
+            </label>
+          </div>
+          <p class="note">
+            <span
+              ><span data-i18n="shortcutLabel">ショートカット:</span> <kbd>Alt</kbd>+<kbd>Shift</kbd
+              >+<kbd>X</kbd></span
+            >
+          </p>
+        </div>
+      </details>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
 </html>
