@@ -34,9 +34,8 @@ Quiet X is a Chrome extension that quietly tidies up your X (formerly Twitter) t
 
 ### Popup
 
-- Pause or resume filters in the header. Choose whether they apply to For you, Following, or both feeds.
-- Expand Media, Post filters, or Keywords to change individual filters.
-- Open Language and settings to switch languages, show setting descriptions, or enable the save button on posts.
+- Use the controls at the top to select a language, show descriptions, or pause the extension.
+- Choose which feed to filter, then use the switches below to adjust individual filters.
 - Open the popup with `Alt + Shift + X`
 
 ## Permissions

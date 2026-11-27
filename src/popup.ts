@@ -45,7 +45,8 @@ type ToggleSetting =
   | 'hideKeywords'
   | 'hideLongPostAccounts'
   | 'enableBookmarks'
-  | 'showDescriptions';
+  | 'showDescriptions'
+  | 'disableAll';
 
 interface ToggleDef {
   id: string;
@@ -54,6 +55,7 @@ interface ToggleDef {
 }
 
 const TOGGLES: ToggleDef[] = [
+  { id: 'toggle-disable-all', setting: 'disableAll', rerender: true },
   { id: 'toggle-hover', setting: 'hideHoverCard' },
   { id: 'toggle-video', setting: 'hideVideos' },
   { id: 'toggle-image', setting: 'hideImages' },
@@ -79,10 +81,7 @@ const toggleEls = TOGGLES.reduce(
 );
 
 const els = {
-  pause: byId<HTMLButtonElement>('toggle-disable-all'),
-  pauseLabel: byId<HTMLElement>('pause-label'),
   filterControls: byId<HTMLElement>('filter-controls'),
-  savingControl: byId<HTMLElement>('saving-control'),
   cicadaRadios: document.querySelectorAll<HTMLInputElement>('input[name="cicada-level"]'),
   scopeRadios: document.querySelectorAll<HTMLInputElement>('input[name="filter-scope"]'),
   languageSelect: byId<HTMLSelectElement>('language-select'),
@@ -147,7 +146,6 @@ function persistSetting(key: keyof Settings): void {
 async function refreshBookmarkCount(): Promise<void> {
   const count = Object.keys(await readBookmarks()).length;
   els.bookmarkCount.textContent = formatCount(count);
-  els.bookmarkCount.hidden = count === 0;
 }
 
 /* ============================================================================
@@ -174,11 +172,8 @@ function render(): void {
   });
 
   document.body.classList.toggle('show-descriptions', state.showDescriptions);
-  document.body.classList.toggle('is-paused', state.disableAll);
 
-  els.pauseLabel.textContent = tr(state.disableAll ? 'resume' : 'pause');
   els.filterControls.inert = state.disableAll;
-  els.savingControl.inert = state.disableAll;
   els.keywordSection.inert = !state.hideKeywords;
   els.keywordCount.textContent = formatCount(state.keywords.length);
 
@@ -265,12 +260,6 @@ TOGGLES.forEach(({ setting, rerender }) => {
     persistSetting(setting);
     if (rerender) render();
   });
-});
-
-els.pause.addEventListener('click', () => {
-  state.disableAll = !state.disableAll;
-  persistSetting('disableAll');
-  render();
 });
 
 els.cicadaRadios.forEach((r) => {
